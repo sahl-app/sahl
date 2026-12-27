@@ -366,11 +366,11 @@ function updateFromStart(start){
   var passed=nowSec()-start;
   var left=total-passed;
   if(left<=0){
-    render(4); msg.textContent='وصل عندك، بالهنا والشفا';
+    render(4); msg.textContent='وصل عندك';
     try{localStorage.removeItem(KEY);}catch(e){}
     unlockBtn(); btn.textContent='طلب جديد'; return false;
   }
-  if(left>38*60){render(1);msg.textContent='تم استلام طلبك، بنجهزه دلوقتي.';}
+  if(left>39*60){render(1);msg.textContent='تم استلام طلبك، بنجهزه دلوقتي.';}
   else if(left>10*60){render(2);msg.textContent='طلبك بيتجهز';}
   else{render(3);msg.textContent='الطيار في الطريق إليك';}
   return true;
@@ -408,7 +408,7 @@ btn.addEventListener('click',function(e){
 try{
   var saved=parseInt(localStorage.getItem(KEY)||'',10);
   if(saved && (nowSec()-saved)<total){ startTimer(saved); }
-  else if(saved){ localStorage.removeItem(KEY); render(4); msg.textContent='وصل عندك، بالهنا والشفا'; unlockBtn(); btn.textContent='طلب جديد'; }
+  else if(saved){ localStorage.removeItem(KEY); render(4); msg.textContent='وصل عندك'; unlockBtn(); btn.textContent='طلب جديد'; }
 }catch(e){}
 })();
 </script>
